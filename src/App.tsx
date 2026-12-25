@@ -189,7 +189,7 @@ export default function App() {
               initial={{ opacity: 0, x: isArabic ? 10 : -10 }}
               animate={{ opacity: 1, x: 0 }}
               transition={{ delay: index * 0.035 }}
-              className="group flex items-center justify-between border-b border-white/15 py-4 text-[15px] font-semibold text-white transition-colors hover:text-[#e4c98e]"
+              className="group flex items-center justify-between border-b border-white/15 py-4 text-[15px] font-semibold text-[#e4c98e] transition-colors hover:text-white"
             >
               <span>{t.nav[key]}</span>
 
