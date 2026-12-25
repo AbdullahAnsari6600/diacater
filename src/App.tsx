@@ -179,27 +179,36 @@ export default function App() {
           <div className="mt-3 h-px w-10 bg-[#c9a45c]" />
         </div>
 
-        {/* NAVIGATION LINKS */}
-        <div className="flex flex-col">
-          {navItems.map(([key, href], index) => (
-            <motion.a
-              key={key}
-              href={href}
-              onClick={() => setMenuOpen(false)}
-              initial={{ opacity: 0, x: isArabic ? 10 : -10 }}
-              animate={{ opacity: 1, x: 0 }}
-              transition={{ delay: index * 0.035 }}
-              className="group flex items-center justify-between border-b border-white/15 py-4 text-[15px] font-semibold text-[#e4c98e] transition-colors hover:text-white"
-            >
-              <span>{t.nav[key]}</span>
+       
+{/* NAVIGATION LINKS */}
+<div className="flex flex-col">
+  {navItems.map(([key, href], index) => (
+    <motion.a
+      key={key}
+      href={href}
+      onClick={() => setMenuOpen(false)}
+      initial={{ opacity: 0, x: isArabic ? 10 : -10 }}
+      animate={{ opacity: 1, x: 0 }}
+      transition={{ delay: index * 0.035 }}
+      style={{ color: "#D4AF64", opacity: 1 }}
+      className="group flex items-center justify-between border-b border-white/15 py-4 text-[15px] font-semibold !text-[#D4AF64] hover:!text-[#D4AF64] transition-colors"
+    >
+      <span
+        style={{ color: "#D4AF64", opacity: 1 }}
+        className="!text-[#D4AF64]"
+      >
+        {t.nav[key]}
+      </span>
 
-              <ArrowUpRight
-                size={16}
-                className="text-[#c9a45c]/70 transition group-hover:text-[#e4c98e]"
-              />
-            </motion.a>
-          ))}
-        </div>
+      <ArrowUpRight
+        size={16}
+        style={{ color: "#D4AF64", opacity: 1 }}
+        className="!text-[#D4AF64]"
+      />
+    </motion.a>
+  ))}
+</div>
+
 
         {/* QUOTATION BUTTON */}
         <div className="mt-6">
