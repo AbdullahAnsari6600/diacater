@@ -157,81 +157,79 @@ export default function App() {
         </div>
 
         {/* MOBILE FULL-SCREEN NAVIGATION */}
-        <AnimatePresence>
-          {menuOpen && (
-            <motion.nav
-              id="mobile-navigation"
-              initial={{ opacity: 0, y: -15 }}
-              animate={{ opacity: 1, y: 0 }}
-              exit={{ opacity: 0, y: -15 }}
-              transition={{ duration: 0.25, ease: "easeInOut" }}
-              className="fixed inset-x-0 top-20 bottom-0 z-40 xl:hidden overflow-y-auto overscroll-contain bg-[#03291f] text-white"
+       
+{/* MOBILE NAVIGATION */}
+<AnimatePresence>
+  {menuOpen && (
+    <motion.nav
+      id="mobile-navigation"
+      initial={{ opacity: 0, y: -10 }}
+      animate={{ opacity: 1, y: 0 }}
+      exit={{ opacity: 0, y: -10 }}
+      transition={{ duration: 0.2 }}
+      className="fixed inset-x-0 top-20 bottom-0 z-40 xl:hidden overflow-y-auto bg-[#03291f]"
+    >
+      <div className="mx-auto flex min-h-full w-full max-w-xl flex-col px-6 py-7">
+
+        {/* MENU LABEL */}
+        <div className="mb-5">
+          <p className="text-[10px] font-semibold uppercase tracking-[0.25em] text-[#c9a45c]">
+            {isArabic ? "اكتشف دياموند" : "EXPLORE DIAMOND"}
+          </p>
+          <div className="mt-3 h-px w-10 bg-[#c9a45c]" />
+        </div>
+
+        {/* NAVIGATION LINKS */}
+        <div className="flex flex-col">
+          {navItems.map(([key, href], index) => (
+            <motion.a
+              key={key}
+              href={href}
+              onClick={() => setMenuOpen(false)}
+              initial={{ opacity: 0, x: isArabic ? 10 : -10 }}
+              animate={{ opacity: 1, x: 0 }}
+              transition={{ delay: index * 0.035 }}
+              className="group flex items-center justify-between border-b border-white/[0.08] py-4 text-[15px] font-medium text-white/90 transition-colors hover:text-[#e4c98e]"
             >
-              <div className="min-h-full flex flex-col px-7 pt-10 pb-10 sm:px-12">
+              <span>{t.nav[key]}</span>
 
-                {/* MENU HEADING */}
-                <div className="mb-8">
-                  <p className="text-xs font-semibold uppercase tracking-[0.3em] text-[#c9a45c]">
-                    {isArabic ? "اكتشف دياموند" : "DISCOVER DIAMOND"}
-                  </p>
+              <ArrowUpRight
+                size={16}
+                className="text-[#c9a45c]/70 transition group-hover:text-[#e4c98e]"
+              />
+            </motion.a>
+          ))}
+        </div>
 
-                  <div className="mt-4 h-px w-16 bg-[#c9a45c]" />
-                </div>
+        {/* QUOTATION BUTTON */}
+        <div className="mt-6">
+          <a
+            href="#contact"
+            onClick={() => setMenuOpen(false)}
+            className="flex w-full items-center justify-center gap-2 bg-[#c9a45c] px-5 py-3 text-sm font-semibold text-[#03291f] transition hover:bg-[#e4c98e]"
+          >
+            {t.nav.quote}
+            <ArrowUpRight size={16} />
+          </a>
+        </div>
 
-                {/* NAVIGATION LINKS */}
-                <div className="flex flex-col">
-                  {navItems.map(([key, href], index) => (
-                    <motion.a
-                      key={key}
-                      href={href}
-                      onClick={() => setMenuOpen(false)}
-                      initial={{
-                        opacity: 0,
-                        x: isArabic ? 15 : -15,
-                      }}
-                      animate={{ opacity: 1, x: 0 }}
-                      transition={{ delay: index * 0.05 }}
-                      className="group flex items-center justify-between border-b border-white/10 py-5 text-lg font-medium text-white transition-colors duration-300 hover:text-[#e4c98e]"
-                    >
-                      <span>{t.nav[key]}</span>
+        {/* BRANDING */}
+        <div className="mt-auto pt-8">
+          <p className="text-[11px] font-semibold tracking-[0.2em] text-white/70">
+            DIAMOND <span className="text-[#c9a45c]">CATERING</span>
+          </p>
+          <p className="mt-1.5 text-[11px] text-white/40">
+            {isArabic
+              ? "نقدم الجودة. ونخدم التميز."
+              : "Delivering Quality. Serving Excellence."}
+          </p>
+        </div>
 
-                      <ArrowUpRight
-                        size={18}
-                        className="text-[#c9a45c] opacity-60 transition-all duration-300 group-hover:opacity-100 group-hover:-translate-y-1"
-                      />
-                    </motion.a>
-                  ))}
-                </div>
+      </div>
+    </motion.nav>
+  )}
+</AnimatePresence>
 
-                {/* QUOTATION BUTTON */}
-                <div className="mt-9">
-                  <a
-                    href="#contact"
-                    onClick={() => setMenuOpen(false)}
-                    className="flex w-full items-center justify-center gap-3 bg-[#c9a45c] px-6 py-4 text-sm font-bold text-[#03291f] transition hover:bg-[#e4c98e]"
-                  >
-                    {t.nav.quote}
-                    <ArrowUpRight size={18} />
-                  </a>
-                </div>
-
-                {/* MOBILE MENU FOOTER */}
-                <div className="mt-auto pt-12">
-                  <p className="text-xs font-semibold tracking-[0.25em] text-white/80">
-                    DIAMOND{" "}
-                    <span className="text-[#c9a45c]">CATERING</span>
-                  </p>
-
-                  <p className="mt-2 text-xs text-white/40">
-                    {isArabic
-                      ? "نقدم الجودة. ونخدم التميز."
-                      : "Delivering Quality. Serving Excellence."}
-                  </p>
-                </div>
-              </div>
-            </motion.nav>
-          )}
-        </AnimatePresence>
       </header>
 
       {/* HERO SECTION */}
