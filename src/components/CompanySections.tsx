@@ -680,18 +680,13 @@ export function OurProcess({ language }: Props) {
   }
   
   
+
   export function OurMenu({ language }: Props) {
     const t = translations[language].menu;
-    const [activeCategory, setActiveCategory] = useState("all");
   
     const categories = t.categories.filter(
       (category) => category.id !== "all"
     );
-  
-    const visibleCategories =
-      activeCategory === "all"
-        ? categories
-        : categories.filter((category) => category.id === activeCategory);
   
     const categoryImages: Record<string, string> = {
       salads: "/images/menu-salads.jpg",
@@ -707,48 +702,40 @@ export function OurProcess({ language }: Props) {
             <p className="text-sm font-semibold uppercase tracking-[0.25em] text-[#b18b46]">
               {t.eyebrow}
             </p>
+  
             <h2 className="font-display mt-4 text-4xl font-semibold text-[#063d30] md:text-5xl">
               {t.title}
             </h2>
-            <p className="mt-5 leading-8 text-[#65736d]">{t.description}</p>
-          </div>
   
-          <div className="mb-10 flex flex-wrap justify-center gap-3">
-            {t.categories.map((category) => (
-              <button
-                key={category.id}
-                onClick={() => setActiveCategory(category.id)}
-                className={`rounded-full border px-5 py-2.5 text-sm transition ${
-                  activeCategory === category.id
-                    ? "border-[#063d30] bg-[#063d30] text-white"
-                    : "border-[#d8d2c4] text-[#40554c] hover:border-[#c9a45c]"
-                }`}
-              >
-                {category.label}
-              </button>
-            ))}
+            <p className="mt-5 leading-8 text-[#65736d]">
+              {t.description}
+            </p>
           </div>
   
           <div className="grid gap-7 sm:grid-cols-2 lg:grid-cols-4">
-            {visibleCategories.map((category) => (
+            {categories.map((category, index) => (
               <motion.div
                 key={category.id}
                 initial={{ opacity: 0, y: 20 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
+                transition={{ delay: index * 0.08 }}
                 className="overflow-hidden rounded-2xl border border-[#e9e4d9] bg-[#f6f3eb]"
               >
                 <div className="aspect-[4/3] overflow-hidden">
                   <img
                     src={categoryImages[category.id]}
                     alt={category.label}
+                    loading="lazy"
                     className="h-full w-full object-cover transition duration-700 hover:scale-105"
                   />
                 </div>
+  
                 <div className="p-6">
                   <h3 className="mb-4 text-lg font-semibold text-[#063d30]">
                     {category.label}
                   </h3>
+  
                   <ul className="space-y-2">
                     {category.items.map((item) => (
                       <li
@@ -767,13 +754,18 @@ export function OurProcess({ language }: Props) {
   
           <div className="mt-12 text-center">
             <p className="mb-5 text-sm text-[#65736d]">{t.note}</p>
+  
             <a
-  href="#contact"
-  className="inline-flex items-center gap-3 bg-[#c9a45c] px-7 py-4 text-sm font-semibold text-[#03291f] transition-all duration-300 hover:bg-[#063d30] hover:!text-white hover:-translate-y-1 hover:shadow-lg"
->
-  {t.cta}
-  {language === "ar" ? <ArrowLeft size={17} /> : <ArrowRight size={17} />}
-</a>
+              href="#contact"
+              className="inline-flex items-center gap-3 bg-[#c9a45c] px-7 py-4 text-sm font-semibold text-[#03291f] transition-all duration-300 hover:-translate-y-1 hover:bg-[#063d30] hover:!text-white hover:shadow-lg"
+            >
+              {t.cta}
+              {language === "ar" ? (
+                <ArrowLeft size={17} />
+              ) : (
+                <ArrowRight size={17} />
+              )}
+            </a>
           </div>
         </div>
       </section>
