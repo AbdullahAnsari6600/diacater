@@ -101,51 +101,75 @@ export function Introduction({ language }: Props) {
   );
 }
 
+
 export function WhoWeAre({ language }: Props) {
   const t = translations[language].about;
 
   return (
-    <section id="who-we-are" className="bg-[#03291f] text-white py-24 lg:py-28">
+    <section
+      id="who-we-are"
+      className="bg-[#E9D9B8] text-[#03291F] py-24 lg:py-28"
+    >
       <div className="container-main">
+
+        {/* SECTION INTRODUCTION */}
         <div className="max-w-3xl mx-auto text-center mb-16">
-          <p className="text-[#e4c98e] text-xs font-bold tracking-[0.2em] mb-5">
+          <p className="text-[#96713A] text-xs font-bold tracking-[0.2em] mb-5">
             {t.eyebrow}
           </p>
-          <h2 className="font-display text-4xl sm:text-5xl leading-tight mb-7">
+
+          <h2 className="font-display text-4xl sm:text-5xl leading-tight mb-7 text-[#03291F]">
             {t.title}
           </h2>
-          <div className="w-16 h-1 bg-[#c9a45c] mx-auto mb-7" />
-          <p className="text-white/65 leading-8 text-base sm:text-lg">
+
+          <div className="w-16 h-1 bg-[#A88750] mx-auto mb-7" />
+
+          <p className="text-[#3D493F] leading-8 text-base sm:text-lg">
             {t.description}
           </p>
         </div>
 
+        {/* MISSION & VISION CARDS */}
         <div className="grid md:grid-cols-2 gap-6 lg:gap-8">
+
+          {/* MISSION */}
           <motion.div
             whileHover={{ y: -5 }}
-            className="border border-[#c9a45c]/30 p-8 sm:p-10 bg-white/[0.03]"
+            transition={{ duration: 0.3 }}
+            className="border border-[#B99A65]/40 p-8 sm:p-10 bg-[#F5EBDD] shadow-sm hover:shadow-lg hover:shadow-[#806638]/10 transition-shadow duration-300"
           >
-            <div className="w-14 h-14 flex items-center justify-center bg-[#c9a45c]/15 text-[#e4c98e] mb-7">
+            <div className="w-14 h-14 flex items-center justify-center bg-[#03291F] text-[#E4C98E] mb-7">
               <Target size={29} />
             </div>
-            <h3 className="font-display text-2xl sm:text-3xl mb-5">
+
+            <h3 className="font-display text-2xl sm:text-3xl mb-5 text-[#03291F]">
               {t.missionTitle}
             </h3>
-            <p className="text-white/65 leading-8">{t.mission}</p>
+
+            <p className="text-[#465247] leading-8">
+              {t.mission}
+            </p>
           </motion.div>
 
+          {/* VISION */}
           <motion.div
             whileHover={{ y: -5 }}
-            className="border border-[#c9a45c]/30 p-8 sm:p-10 bg-white/[0.03]"
+            transition={{ duration: 0.3 }}
+            className="border border-[#B99A65]/40 p-8 sm:p-10 bg-[#F5EBDD] shadow-sm hover:shadow-lg hover:shadow-[#806638]/10 transition-shadow duration-300"
           >
-            <div className="w-14 h-14 flex items-center justify-center bg-[#c9a45c]/15 text-[#e4c98e] mb-7">
+            <div className="w-14 h-14 flex items-center justify-center bg-[#03291F] text-[#E4C98E] mb-7">
               <Eye size={29} />
             </div>
-            <h3 className="font-display text-2xl sm:text-3xl mb-5">
+
+            <h3 className="font-display text-2xl sm:text-3xl mb-5 text-[#03291F]">
               {t.visionTitle}
             </h3>
-            <p className="text-white/65 leading-8">{t.vision}</p>
+
+            <p className="text-[#465247] leading-8">
+              {t.vision}
+            </p>
           </motion.div>
+
         </div>
       </div>
     </section>
