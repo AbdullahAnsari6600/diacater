@@ -48,9 +48,9 @@ export const translations = {
           "Flexible food service solutions tailored to the needs of different workplaces, organizations and occasions.",
         items: [
           {
-            title: "Cafeteria Operations",
+            title: "School Cafeteria & Canteen Services",
             description:
-              "Professional cafeteria management with organized daily food preparation and service.",
+              "Nutritious, freshly prepared meals and daily canteen services designed to meet the needs of schools and students.",
           },
           {
             title: "Parties, Events & Workshops",
@@ -427,9 +427,9 @@ contactSection: {
           "حلول مرنة لخدمات الطعام مصممة لتلبية احتياجات أماكن العمل والمؤسسات والمناسبات المختلفة.",
         items: [
           {
-            title: "تشغيل وإدارة الكافتيريات",
+            title: "خدمات مقاصف وكافتيريات المدارس",
             description:
-              "إدارة احترافية للكافتيريات مع تنظيم إعداد وتقديم الوجبات اليومية.",
+              "تقديم وجبات طازجة ومغذية وخدمات مقصف يومية مصممة لتلبية احتياجات المدارس والطلاب.",
           },
           {
             title: "الحفلات والفعاليات وورش العمل",

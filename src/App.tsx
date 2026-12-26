@@ -673,7 +673,7 @@ export default function App() {
         style={{
           backgroundImage: `
             linear-gradient(
-              90deg,
+              ${isArabic ? "270deg" : "90deg"},
               rgba(35, 30, 21, 0.90) 0%,
               rgba(48, 40, 27, 0.82) 30%,
               rgba(65, 52, 34, 0.62) 48%,
