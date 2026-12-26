@@ -92,24 +92,16 @@ export default function App() {
       <header className="fixed top-0 left-0 right-0 z-50 border-b border-[#c9a45c]/20 bg-[#03291f] shadow-lg shadow-black/10">
         <div className="relative z-50 w-full h-20 flex items-center justify-between gap-4 px-5 sm:px-8 lg:px-12 2xl:px-16 bg-[#03291f]">
           {/* LOGO */}
-          <a href="#home" className="flex items-center gap-3 shrink-0">
-            <div className="h-12 w-12 rounded-xl bg-[#f6f3eb] flex items-center justify-center p-1.5 shadow-sm">
-              <img
-                src="/logo.png"
-                alt="Diamond Catering Logo"
-                className="h-full w-full object-contain"
-              />
-            </div>
+          
+{/* LOGO */}
+<a href="#home" className="flex items-center shrink-0">
+  <img
+    src="/logo.png"
+    alt="Diamond Catering Logo"
+    className="h-14 sm:h-16 w-auto object-contain"
+  />
+</a>
 
-            <div className="flex flex-col leading-none gap-0">
-              <span className="text-white font-semibold tracking-[0.16em] text-xs sm:text-sm">
-                DIAMOND
-              </span>
-              <span className="text-[#c9a45c] font-semibold tracking-[0.16em] text-xs sm:text-sm">
-                CATERING
-              </span>
-            </div>
-          </a>
 
           {/* DESKTOP NAVIGATION */}
           <nav className="hidden xl:flex items-center gap-9">
